@@ -308,18 +308,71 @@
       color: #00382f;
     }
 
-    @media (max-width: 560px) {
+    /* Hamburger button (mobile only) */
+    .ham-btn {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .ham-line {
+      width: 24px;
+      height: 1.5px;
+      background: #daaa00;
+      display: block;
+      transition: transform 0.25s, opacity 0.25s;
+    }
+
+    .ham-btn.is-open .ham-line:nth-child(1) {
+      transform: translateY(6.5px) rotate(45deg);
+    }
+
+    .ham-btn.is-open .ham-line:nth-child(2) {
+      opacity: 0;
+    }
+
+    .ham-btn.is-open .ham-line:nth-child(3) {
+      transform: translateY(-6.5px) rotate(-45deg);
+    }
+
+    @media (max-width: 760px) {
+      .ham-btn {
+        display: flex;
+      }
+
       .nav-links {
-        gap: 0.9rem;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.6rem;
+        padding: 2rem clamp(1.5rem, 5vw, 4rem);
+        background: rgba(14, 14, 14, 0.97);
+        box-shadow: 0 1px 0 rgba(73, 68, 86, 0.2);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+      }
+
+      .nav-links.is-open {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
       }
 
       .nav-link {
-        font-size: 0.6rem;
-        letter-spacing: 0.12em;
+        font-size: 0.8rem;
       }
 
       .nav-link.nav-contact {
-        padding: 0.6rem 0.9rem;
+        padding: 0.8rem 1.4rem;
       }
     }
 
@@ -1579,7 +1632,12 @@
       <span class="nav-sub-text">By The Trade Group</span>
     </div>
     <div class="nav-right">
-      <nav class="nav-links" aria-label="Primary">
+      <button class="ham-btn" id="ham-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
+      </button>
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
         <a href="#flexible-by-design" class="nav-link">Services</a>
         <a href="#results" class="nav-link">Results</a>
         <a href="#cta" class="nav-link nav-contact">Contact</a>
@@ -2285,6 +2343,21 @@
       var t = el.querySelector('.js-email-text');
       if (t) t.textContent = addr;
     });
+  </script>
+  <script>
+    /* Mobile hamburger menu */
+    (function () {
+      var b = document.getElementById('ham-btn'), m = document.getElementById('nav-links');
+      if (!b || !m) return;
+      function set(o) {
+        m.classList.toggle('is-open', o);
+        b.classList.toggle('is-open', o);
+        b.setAttribute('aria-expanded', o);
+        b.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
+      }
+      b.addEventListener('click', function () { set(!m.classList.contains('is-open')); });
+      m.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+    })();
   </script>
 </body>
 
